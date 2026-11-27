@@ -1,0 +1,1 @@
+# adjectives-solutions-int-0
