@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Emotions & Feelings — B1–B2</title>
+<style>
+:root{
+--bg:#f7f4fb;
+--paper:#fff;
+--ink:#30283d;
+--muted:#756b82;
+--accent:#7957a8;
+--accent2:#b69bd8;
+--soft:#eee7f7;
+--green:#287a55;
+--red:#b84b58;
+--line:#e6deef;
+--shadow:0 10px 28px rgba(65,43,91,.09);
+}
+*{box-sizing:border-box}
+body{
+margin:0;
+background:linear-gradient(135deg,#f7f4fb,#f2f6fb);
+font-family:Arial,"Segoe UI",sans-serif;
+color:var(--ink);
+line-height:1.55;
+}
+header{
+padding:38px 20px 30px;
+text-align:center;
+background:linear-gradient(120deg,#6e4b9b,#9b7bc1);
+color:white;
+}
+header h1{margin:0 0 8px;font-size:clamp(27px,5vw,42px)}
+header p{margin:0;opacity:.93}
+.wrap{max-width:1100px;margin:auto;padding:24px 18px 55px}
+nav{
+display:flex;gap:9px;flex-wrap:wrap;
+justify-content:center;margin:0 0 28px;
+}
+nav button,.btn{
+border:0;border-radius:999px;padding:10px 17px;
+background:var(--soft);color:var(--accent);
+font-weight:700;cursor:pointer;transition:.2s;
+}
+nav button:hover,.btn:hover{transform:translateY(-1px);background:#e3d7f1}
+nav button.active{background:var(--accent);color:white}
+section{display:none;animation:fade .25s ease}
+section.active{display:block}
+@keyframes fade{
+from{opacity:.3;transform:translateY(5px)}
+to{opacity:1;transform:none}
+}
+h2{font-size:25px;margin:0 0 8px}
+.intro{color:var(--muted);margin:0 0 20px}
+.panel{
+background:var(--paper);border:1px solid var(--line);
+border-radius:20px;padding:22px;box-shadow:var(--shadow);
+margin:16px 0;
+}
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:14px;
+}
+.flashcard{min-height:145px;perspective:900px;cursor:pointer}
+.flash-inner{
+height:100%;min-height:145px;position:relative;
+transform-style:preserve-3d;transition:transform .5s;
+}
+.flashcard.flipped .flash-inner{transform:rotateY(180deg)}
+.face{
+position:absolute;inset:0;backface-visibility:hidden;
+border:1px solid var(--line);border-radius:17px;
+display:flex;flex-direction:column;align-items:center;
+justify-content:center;text-align:center;padding:18px;
+box-shadow:0 5px 16px rgba(65,43,91,.06);
+}
+.front{background:linear-gradient(145deg,#fff,#f3edf9)}
+.back{background:#f0f7f3;transform:rotateY(180deg)}
+.word{font-size:23px;font-weight:800;color:var(--accent)}
+.translation{font-size:19px;font-weight:700;color:var(--green)}
+.hint{font-size:12px;color:var(--muted);margin-top:8px}
+.toolbar{
+display:flex;gap:10px;flex-wrap:wrap;
+align-items:center;margin:16px 0;
+}
+.progress{
+height:9px;background:#eee8f4;border-radius:10px;
+overflow:hidden;flex:1;min-width:120px;
+}
+.progress span{
+display:block;height:100%;width:0;
+background:var(--accent);transition:.25s;
+}
+.small{font-size:13px;color:var(--muted)}
+.question{padding:14px 0;border-bottom:1px solid var(--line)}
+.question:last-child{border-bottom:0}
+.question p{margin:0 0 9px;font-weight:600}
+select,input[type=text]{
+border:1px solid #d9cde7;border-radius:9px;
+padding:9px 11px;font:inherit;background:#fff;color:var(--ink);
+max-width:100%;
+}
+select{min-width:190px}
+input[type=text]{width:min(100%,440px)}
+.options{display:flex;gap:8px;flex-wrap:wrap}
+.option{
+border:1px solid var(--line);border-radius:10px;
+padding:8px 12px;background:#fff;cursor:pointer;
+}
+.option.selected{
+background:var(--soft);border-color:var(--accent);
+color:var(--accent);font-weight:700;
+}
+.option.correct{background:#e7f5ed;border-color:#8ac5a5;color:#216844}
+.option.wrong{background:#fff0f1;border-color:#e2a0a7;color:#a83243}
+.feedback{font-size:13px;margin:7px 0 0;color:var(--muted)}
+.feedback.good{color:var(--green);font-weight:700}
+.feedback.bad{color:var(--red);font-weight:700}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.primary{background:var(--accent);color:#fff}
+.primary:hover{background:#63448a}
+.result{font-weight:700;margin-top:14px}
+.scenario{
+background:#faf8fc;border:1px solid var(--line);
+padding:13px;border-radius:12px;margin:12px 0;
+}
+.scenario textarea{
+width:100%;min-height:65px;border:1px solid #d9cde7;
+border-radius:10px;padding:10px;font:inherit;resize:vertical;
+}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:18px}
+@media(max-width:650px){
+.wrap{padding:18px 12px 40px}
+.panel{padding:16px}
+nav button{padding:9px 12px;font-size:13px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Emotions & Feelings</h1>
+<p>Vocabulary practice · B1–B2</p>
+</header>
+
+<div class="wrap">
+
+<nav>
+<button class="active" data-tab="cards">Flashcards</button>
+<button data-tab="ex1">Exercise 1 · Definitions</button>
+<button data-tab="ex2">Exercise 2 · Gap fill</button>
+<button data-tab="ex3">Exercise 3 · Choose</button>
+<button data-tab="ex4">Exercise 4 · Situations</button>
+</nav>
+
+<section id="cards" class="active">
+<h2>Flashcards</h2>
+<p class="intro">
+Нажимай на карточку, чтобы увидеть перевод.
+Повторяй слова, пока не сможешь вспомнить их без подсказки.
+</p>
+
+<div class="toolbar">
+<span class="small" id="cardCount">Всего карточек: 17</span>
+<div class="progress"><span id="cardProgress"></span></div>
+<button class="btn" id="shuffleCards">Перемешать</button>
+</div>
+
+<div class="grid" id="flashGrid"></div>
+</section>
+
+<section id="ex1">
+<h2>Exercise 1. Match the words with their definitions</h2>
+<p class="intro">Соедини прилагательные с правильными определениями.</p>
+<div class="panel" id="matchArea"></div>
+<div class="actions">
+<button class="btn primary" onclick="checkMatch()">Check answers</button>
+<button class="btn" onclick="resetMatch()">Reset</button>
+</div>
+<div class="result" id="matchResult"></div>
+</section>
+
+<section id="ex2">
+<h2>Exercise 2. Complete the sentences</h2>
+<p class="intro">Вставь подходящее слово из списка. Каждое слово используется один раз.</p>
+<div class="panel">
+<p><b>Word bank:</b></p>
+<div id="gapArea"></div>
+<div class="actions">
+<button class="btn primary" onclick="checkGaps()">Check answers</button>
+<button class="btn" onclick="resetGaps()">Reset</button>
+</div>
+<div class="result" id="gapResult"></div>
+</div>
+</section>
+
+<section id="ex3">
+<h2>Exercise 3. Choose the correct adjective</h2>
+<p class="intro">Выбери один правильный вариант.</p>
+<div class="panel" id="choiceArea"></div>
+<div class="actions">
+<button class="btn primary" onclick="checkChoices()">Check answers</button>
+<button class="btn" onclick="resetChoices()">Reset</button>
+</div>
+<div class="result" id="choiceResult"></div>
+</section>
+
+<section id="ex4">
+<h2>Exercise 4. Complete the situations</h2>
+<p class="intro">
+Прочитай ситуации и закончи каждую фразу, используя подходящее
+прилагательное. Затем объясни свой выбор на английском.
+</p>
+<div class="panel" id="scenarioArea"></div>
+<div class="actions">
+<button class="btn" onclick="showScenarioHelp()">Show useful vocabulary</button>
+<button class="btn" onclick="clearScenarios()">Clear answers</button>
+</div>
+<div id="scenarioHelp" class="feedback" hidden></div>
+</section>
+
+<footer>Keep practising — use the words to describe real-life situations!</footer>
+</div>
+
+<script>
+const vocab=[
+['anxious','встревоженный, беспокойный'],
+['ashamed','испытывающий стыд'],
+['bored','скучающий'],
+['confused','растерянный, сбитый с толку'],
+['cross','сердитый, раздражённый'],
+['delighted','в восторге, очень довольный'],
+['disappointed','разочарованный'],
+['embarrassed','смущённый, испытывающий неловкость'],
+['envious','завидующий'],
+['excited','взволнованный, воодушевлённый'],
+['frightened','испуганный'],
+['proud','гордый'],
+['relieved','испытывающий облегчение'],
+['shocked','потрясённый, шокированный'],
+['suspicious','подозрительный'],
+['terrified','в ужасе, сильно напуганный'],
+['upset','расстроенный']
+];
+
+// FLASHCARDS
+let cardOrder=[...vocab];
+
+function renderCards(){
+const grid=document.getElementById('flashGrid');
+grid.innerHTML='';
+
+cardOrder.forEach(([word,translation])=>{
+const card=document.createElement('div');
+card.className='flashcard';
+
+card.innerHTML=`
+<div class="flash-inner">
+<div class="face front">
+<div class="word">${word}</div>
+<div class="hint">Нажми, чтобы увидеть перевод</div>
+</div>
+<div class="face back">
+<div class="translation">${translation}</div>
+<div class="hint">Нажми, чтобы вернуться</div>
+</div>
+</div>`;
+
+card.onclick=()=>card.classList.toggle('flipped');
+grid.appendChild(card);
+});
+
+document.getElementById('cardCount').textContent=
+`Всего карточек: ${cardOrder.length}`;
+document.getElementById('cardProgress').style.width='100%';
+}
+
+document.getElementById('shuffleCards').onclick=()=>{
+cardOrder.sort(()=>Math.random()-.5);
+renderCards();
+};
+
+renderCards();
+
+// NAVIGATION
+document.querySelectorAll('nav button').forEach(button=>{
+button.addEventListener('click',()=>{
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
+
+button.classList.add('active');
+document.getElementById(button.dataset.tab).classList.add('active');
+});
+});
+
+// EXERCISE 1
+const definitions=[
+['anxious','C'],
+['ashamed','B'],
+['bored','J'],
+['confused','K'],
+['cross','F'],
+['delighted','A'],
+['disappointed','D'],
+['embarrassed','H'],
+['envious','Q'],
+['excited','G'],
+['frightened','P'],
+['proud','L'],
+['relieved','O'],
+['shocked','N'],
+['suspicious','I'],
+['terrified','E'],
+['upset','M']
+];
+
+const defText={
+A:'Feeling very happy because something good has happened.',
+B:'Feeling uncomfortable because you have done something wrong.',
+C:'Feeling worried about something that might happen.',
+D:'Feeling unhappy because something is not as good as you expected.',
+E:'Feeling extremely afraid.',
+F:'Feeling annoyed or angry with someone.',
+G:'Feeling happy and enthusiastic about something that is going to happen.',
+H:'Feeling uncomfortable because of something awkward or embarrassing.',
+I:'Feeling that something is wrong or that someone cannot be trusted.',
+J:'Feeling unhappy because you have nothing interesting to do.',
+K:"Feeling confused because you don't understand something.",
+L:'Feeling happy and satisfied because of something you or someone else has achieved.',
+M:'Feeling unhappy or worried because of something unpleasant.',
+N:'Feeling very surprised and upset by something unexpected.',
+O:'Feeling happy because something unpleasant or worrying is over.',
+P:'Feeling afraid of something.',
+Q:'Wanting something that another person has.'
+};
+
+function shuffle(array){
+return [...array].sort(()=>Math.random()-.5);
+}
+
+function renderMatch(){
+const area=document.getElementById('matchArea');
+area.innerHTML='';
+const letters=shuffle(Object.keys(defText));
+
+definitions.forEach(([word,answer],i)=>{
+const div=document.createElement('div');
+div.className='question';
+
+div.innerHTML=`
+<p>${i+1}. <b>${word}</b></p>
+<select data-answer="${answer}">
+<option value="">Choose a definition</option>
+${letters.map(letter=>`
+<option value="${letter}">
+${letter}. ${defText[letter]}
+</option>`).join('')}
+</select>
+<div class="feedback"></div>`;
+
+area.appendChild(div);
+});
+}
+
+function checkMatch(){
+let score=0;
+
+document.querySelectorAll('#matchArea .question').forEach(question=>{
+const select=question.querySelector('select');
+const feedback=question.querySelector('.feedback');
+
+if(select.value===select.dataset.answer){
+score++;
+feedback.textContent='Correct';
+feedback.className='feedback good';
+}else{
+feedback.textContent='Correct answer: '+select.dataset.answer;
+feedback.className='feedback bad';
+}
+});
+
+document.getElementById('matchResult').textContent=
+`Результат: ${score} / 17`;
+}
+
+function resetMatch(){
+renderMatch();
+document.getElementById('matchResult').textContent='';
+}
+
+renderMatch();
+
+// EXERCISE 2
+const gapSentences=[
+['I was really ___ when I found out that I had passed all my exams.','delighted'],
+['She felt ___ because everyone was looking at her after she made a mistake.','embarrassed'],
+['My parents were very ___ of me when I won the competition.','proud'],
+['He was ___ because his best friend had forgotten his birthday.','upset'],
+['I always feel ___ before an important interview.','anxious'],
+['The children were ___ about going on holiday to Disneyland.','excited'],
+['She was ___ when she realised that someone had taken her phone.','shocked'],
+['I felt ___ after watching a very scary film.','terrified'],
+["He looked ___ because he couldn't understand the instructions.",'confused'],
+['My brother was ___ when I broke his favourite headphones.','cross'],
+['I was ___ when I heard that they were moving to another country.','shocked'],
+['She felt ___ of her colleague because he had received a promotion.','envious'],
+['We were ___ when the teacher announced that the test had been cancelled.','relieved'],
+['He was ___ because the film was too long and nothing interesting happened.','bored'],
+['I felt ___ when I realised that I had said the wrong name.','ashamed'],
+['The woman became ___ when a stranger started following her.','frightened'],
+['They were ___ with the hotel because the service was terrible.','disappointed']
+];
+
+function renderGaps(){
+const area=document.getElementById('gapArea');
+area.innerHTML='';
+
+const bank=shuffle(vocab.map(item=>item[0])).join(' · ');
+document.querySelector('#ex2 .panel p').innerHTML=
+'<b>Word bank:</b> '+bank;
+
+gapSentences.forEach(([sentence,answer],i)=>{
+const div=document.createElement('div');
+div.className='question';
+
+div.innerHTML=`
+<p>${i+1}. ${sentence.replace('___',
+`<input type="text" aria-label="Answer ${i+1}">`)}</p>
+<div class="feedback"></div>`;
+
+div.dataset.answer=answer;
+area.appendChild(div);
+});
+}
+
+function checkGaps(){
+let score=0;
+
+document.querySelectorAll('#gapArea .question').forEach(question=>{
+const input=question.querySelector('input');
+const feedback=question.querySelector('.feedback');
+const value=input.value.trim().toLowerCase();
+
+if(value===question.dataset.answer){
+score++;
+feedback.textContent='Correct';
+feedback.className='feedback good';
+}else{
+feedback.textContent='Answer: '+question.dataset.answer;
+feedback.className='feedback bad';
+}
+});
+
+document.getElementById('gapResult').textContent=
+`Результат: ${score} / 17`;
+}
+
+function resetGaps(){
+renderGaps();
+document.getElementById('gapResult').textContent='';
+}
+
+renderGaps();
+
+// EXERCISE 3
+const choices=[
+['You have been waiting for your exam results all day. You feel...',
+['anxious','delighted','bored'],'anxious'],
+
+['Your friend has just told everyone a very embarrassing secret about you. You feel...',
+['proud','embarrassed','relieved'],'embarrassed'],
+
+['You have studied hard and received the highest mark in your class. You feel...',
+['suspicious','frightened','proud'],'proud'],
+
+['Your younger sister gets a new phone, but you do not. You feel...',
+['envious','delighted','relieved'],'envious'],
+
+['You hear a strange noise downstairs in the middle of the night. You feel...',
+['bored','frightened','delighted'],'frightened'],
+
+['You thought your friends had forgotten your birthday, but they organised a surprise party. You are...',
+['cross','delighted','ashamed'],'delighted'],
+
+['Someone gives you an expensive present, but you suspect they want something from you. You feel...',
+['suspicious','excited','relieved'],'suspicious'],
+
+['You have been looking for your passport for hours, but finally find it just before your flight. You feel...',
+['shocked','relieved','envious'],'relieved'],
+
+['You accidentally send a private message to the wrong person. You feel...',
+['embarrassed','proud','excited'],'embarrassed'],
+
+['You discover that your favourite actor has unexpectedly announced their retirement. You feel...',
+['bored','shocked','cross'],'shocked']
+];
+
+function renderChoices(){
+const area=document.getElementById('choiceArea');
+area.innerHTML='';
+
+choices.forEach((question,i)=>{
+const div=document.createElement('div');
+div.className='question';
+
+div.innerHTML=`
+<p>${i+1}. ${question[0]}</p>
+<div class="options">
+${question[1].map((option,j)=>`
+<button class="option" data-value="${option}">
+${String.fromCharCode(97+j)}) ${option}
+</button>`).join('')}
+</div>
+<div class="feedback"></div>`;
+
+div.querySelectorAll('.option').forEach(button=>{
+button.onclick=()=>{
+div.querySelectorAll('.option').forEach(b=>b.classList.remove('selected'));
+button.classList.add('selected');
+};
+});
+
+div.dataset.answer=question[2];
+area.appendChild(div);
+});
+}
+
+function checkChoices(){
+let score=0;
+
+document.querySelectorAll('#choiceArea .question').forEach(question=>{
+const selected=question.querySelector('.selected');
+const feedback=question.querySelector('.feedback');
+
+question.querySelectorAll('.option').forEach(button=>{
+if(button.dataset.value===question.dataset.answer){
+button.classList.add('correct');
+}
+});
+
+if(selected&&selected.dataset.value===question.dataset.answer){
+score++;
+feedback.textContent='Correct';
+feedback.className='feedback good';
+}else{
+if(selected)selected.classList.add('wrong');
+feedback.textContent='Correct answer: '+question.dataset.answer;
+feedback.className='feedback bad';
+}
+});
+
+document.getElementById('choiceResult').textContent=
+`Результат: ${score} / 10`;
+}
+
+function resetChoices(){
+renderChoices();
+document.getElementById('choiceResult').textContent='';
+}
+
+renderChoices();
+
+// EXERCISE 4
+const scenarios=[
+'You are going to have your first job interview tomorrow. You feel...',
+'Your best friend wins a competition that you also wanted to win. You feel...',
+'You accidentally call your teacher “Mum” in front of the whole class. You feel...',
+'You have been waiting for an important phone call, and it finally arrives with good news. You feel...',
+'Someone tells you that your favourite band is coming to your city. You feel...',
+'You find out that someone has been lying to you for months. You feel...',
+'You spend three hours doing something you find extremely uninteresting. You feel...',
+'You make a mistake and hurt someone’s feelings. You feel...',
+'You work hard on a project, but your teacher gives you a very low mark. You feel...',
+'You hear a loud noise while walking alone in a dark street. You feel...'
+];
+
+document.getElementById('scenarioArea').innerHTML=
+scenarios.map((sentence,i)=>`
+<div class="scenario">
+<b>${i+1}. ${sentence}</b>
+<textarea placeholder="Write your answer and explain why..."></textarea>
+</div>
+`).join('');
+
+function showScenarioHelp(){
+const help=document.getElementById('scenarioHelp');
+help.textContent=vocab.map(item=>item[0]).join(' · ');
+help.hidden=false;
+}
+
+function clearScenarios(){
+document.querySelectorAll('#scenarioArea textarea').forEach(textarea=>{
+textarea.value='';
+});
+document.getElementById('scenarioHelp').hidden=true;
+}
+</script>
+
+</body>
+</html>
+
